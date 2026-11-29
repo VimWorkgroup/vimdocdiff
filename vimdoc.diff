@@ -1,21 +1,21 @@
-diff --git a/runtime/doc/vim9class.txt b/runtime/doc/vim9class.txt
-index ef66fdcdf..f1637a2d7 100644
---- a/runtime/doc/vim9class.txt
-+++ b/runtime/doc/vim9class.txt
+diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
+index d8e259cd3..c47bfa402 100644
+--- a/runtime/doc/builtin.txt
++++ b/runtime/doc/builtin.txt
 @@ -1,4 +1,4 @@
--*vim9class.txt*	For Vim version 9.2.  Last change: 2026 Nov 24
-+*vim9class.txt*	For Vim version 9.2.  Last change: 2026 Nov 25
+-*builtin.txt*	For Vim version 9.2.  Last change: 2026 Nov 23
++*builtin.txt*	For Vim version 9.2.  Last change: 2026 Nov 28
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -350,6 +350,10 @@ of class variable initializers and of lambda expressions and nested functions:
- 	enddef
-     endclass
- <
-+							*E1440*
-+The class variables are initialized in the order they are declared.  Using a
-+class variable in the initializer of an earlier one, or an enum value in the
-+constructor of an earlier enum value, is an error.
+@@ -2809,8 +2809,8 @@ executable({expr})					*executable()*
+ 		can be disabled by setting the
+ 		`$NoDefaultCurrentDirectoryInExePath` environment variable.
+ 		This variable is always set by Vim when executing external
+-		commands (e.g., via |:!|, |:make|, or |system()|) for security
+-		reasons.
++		commands (e.g., via |:!|, |:make|, |system()|, |job_start()|
++		or |term_start()|) for security reasons.
  
- Just like object methods the access can be made protected by using an
- underscore as the first character in the method name: >
+ 		The result is a Number:
+ 			1	exists
