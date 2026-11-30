@@ -1,21 +1,59 @@
-diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index d8e259cd3..c47bfa402 100644
---- a/runtime/doc/builtin.txt
-+++ b/runtime/doc/builtin.txt
+diff --git a/runtime/doc/change.txt b/runtime/doc/change.txt
+index 4e1d23b9a..f8053ddac 100644
+--- a/runtime/doc/change.txt
++++ b/runtime/doc/change.txt
 @@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Nov 23
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Nov 28
+-*change.txt*	For Vim version 9.2.  Last change: 2026 Nov 21
++*change.txt*	For Vim version 9.2.  Last change: 2026 Nov 29
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -2809,8 +2809,8 @@ executable({expr})					*executable()*
- 		can be disabled by setting the
- 		`$NoDefaultCurrentDirectoryInExePath` environment variable.
- 		This variable is always set by Vim when executing external
--		commands (e.g., via |:!|, |:make|, or |system()|) for security
--		reasons.
-+		commands (e.g., via |:!|, |:make|, |system()|, |job_start()|
-+		or |term_start()|) for security reasons.
+@@ -1421,9 +1421,10 @@ labelled '"').
  
- 		The result is a Number:
- 			1	exists
+ The next three commands always work on whole lines.
+ 
+-:[range]co[py] {address}				*:co* *:copy*
++:[range]co[py] {address} [flags]			*:co* *:copy*
+ 			Copy the lines given by [range] to below the line
+ 			given by {address}.
++			See |ex-flags| for [flags].
+ 
+ 							*:t*
+ :t			Synonym for copy.
+@@ -1431,11 +1432,12 @@ The next three commands always work on whole lines.
+ 			because it is too easily confused with a variable
+ 			name.
+ 
+-:[range]m[ove] {address}			*:m* *:mo* *:move* *E134*
++:[range]m[ove] {address} [flags]		*:m* *:mo* *:move* *E134*
+ 			Move the lines given by [range] to below the line
+ 			given by {address}.
+ 			Any text properties in [range] are cleared.  See
+ 			|text-prop-cleared|.
++			See |ex-flags| for [flags].
+ 
+ ==============================================================================
+ 6. Formatting text					*formatting*
+diff --git a/runtime/doc/cmdline.txt b/runtime/doc/cmdline.txt
+index 31b295ed7..6b4471eac 100644
+--- a/runtime/doc/cmdline.txt
++++ b/runtime/doc/cmdline.txt
+@@ -1,4 +1,4 @@
+-*cmdline.txt*	For Vim version 9.2.  Last change: 2026 Oct 25
++*cmdline.txt*	For Vim version 9.2.  Last change: 2026 Nov 15
+ 
+ 
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -972,9 +972,9 @@ Visual Mode and Range
+ These flags are supported by a selection of Ex commands.  They print the line
+ that the cursor ends up after executing the command:
+ 
+-	l	output like for |:list|
+-	#	add line number
+-	p	output like for |:print|
++	l	output like for `:list`
++	#	output like for `:number`
++	p	output like for `:print`
+ 
+ The flags can be combined, thus "l#" uses both a line number and |:list| style
+ output.
