@@ -1,59 +1,52 @@
-diff --git a/runtime/doc/change.txt b/runtime/doc/change.txt
-index 4e1d23b9a..f8053ddac 100644
---- a/runtime/doc/change.txt
-+++ b/runtime/doc/change.txt
+diff --git a/runtime/doc/channel.txt b/runtime/doc/channel.txt
+index a413da082..cd9cb6855 100644
+--- a/runtime/doc/channel.txt
++++ b/runtime/doc/channel.txt
 @@ -1,4 +1,4 @@
--*change.txt*	For Vim version 9.2.  Last change: 2026 Nov 21
-+*change.txt*	For Vim version 9.2.  Last change: 2026 Nov 29
+-*channel.txt*	For Vim version 9.2.  Last change: 2026 Sep 08
++*channel.txt*	For Vim version 9.2.  Last change: 2026 Nov 29
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -1421,9 +1421,10 @@ labelled '"').
+@@ -1557,8 +1557,8 @@ payload encoded in JSON-RPC format.  This is described in:
  
- The next three commands always work on whole lines.
+     https://www.jsonrpc.org/specification
  
--:[range]co[py] {address}				*:co* *:copy*
-+:[range]co[py] {address} [flags]			*:co* *:copy*
- 			Copy the lines given by [range] to below the line
- 			given by {address}.
-+			See |ex-flags| for [flags].
+-To encode and send a LSP request/notification message in a Vim |Dict| into a
+-LSP JSON-RPC message and to receive and decode a LSP JSON-RPC
++To encode and send an LSP request/notification message in a Vim |Dict| into an
++LSP JSON-RPC message and to receive and decode an LSP JSON-RPC
+ response/notification message into a Vim |Dict|, connect to the LSP server
+ with the |channel-mode| set to "lsp".
  
- 							*:t*
- :t			Synonym for copy.
-@@ -1431,11 +1432,12 @@ The next three commands always work on whole lines.
- 			because it is too easily confused with a variable
- 			name.
+@@ -1671,8 +1671,8 @@ The JSON-RPC notification messages from the server are delivered through the
+ Depending on the use case, you can use the ch_evalexpr(), ch_sendexpr() and
+ ch_sendraw() functions on the same channel.
  
--:[range]m[ove] {address}			*:m* *:mo* *:move* *E134*
-+:[range]m[ove] {address} [flags]		*:m* *:mo* *:move* *E134*
- 			Move the lines given by [range] to below the line
- 			given by {address}.
- 			Any text properties in [range] are cleared.  See
- 			|text-prop-cleared|.
-+			See |ex-flags| for [flags].
+-A LSP request message has the following format (expressed as a Vim Dict).  The
+-"params" field is optional: >
++An LSP request message has the following format (expressed as a Vim Dict).
++The "params" field is optional: >
  
- ==============================================================================
- 6. Formatting text					*formatting*
-diff --git a/runtime/doc/cmdline.txt b/runtime/doc/cmdline.txt
-index 31b295ed7..6b4471eac 100644
---- a/runtime/doc/cmdline.txt
-+++ b/runtime/doc/cmdline.txt
-@@ -1,4 +1,4 @@
--*cmdline.txt*	For Vim version 9.2.  Last change: 2026 Oct 25
-+*cmdline.txt*	For Vim version 9.2.  Last change: 2026 Nov 15
+     {
+ 	"jsonrpc": "2.0",
+@@ -1681,7 +1681,7 @@ A LSP request message has the following format (expressed as a Vim Dict).  The
+ 	"params": <list|dict>
+     }
  
+-A LSP response message has the following format (expressed as a Vim Dict).
++An LSP response message has the following format (expressed as a Vim Dict).
+ The "result" and "error" fields are optional: >
  
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -972,9 +972,9 @@ Visual Mode and Range
- These flags are supported by a selection of Ex commands.  They print the line
- that the cursor ends up after executing the command:
+     {
+@@ -1691,8 +1691,8 @@ The "result" and "error" fields are optional: >
+ 	"error": <dict>
+     }
  
--	l	output like for |:list|
--	#	add line number
--	p	output like for |:print|
-+	l	output like for `:list`
-+	#	output like for `:number`
-+	p	output like for `:print`
+-A LSP notification message has the following format (expressed as a Vim Dict).
+-The "params" field is optional: >
++An LSP notification message has the following format (expressed as a Vim
++Dict).  The "params" field is optional: >
  
- The flags can be combined, thus "l#" uses both a line number and |:list| style
- output.
+     {
+ 	"jsonrpc": "2.0",
