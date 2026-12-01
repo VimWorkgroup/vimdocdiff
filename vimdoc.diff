@@ -1,123 +1,164 @@
-diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index c47bfa402..caee27501 100644
---- a/runtime/doc/builtin.txt
-+++ b/runtime/doc/builtin.txt
+diff --git a/runtime/doc/change.txt b/runtime/doc/change.txt
+index f8053ddac..c6cadda7b 100644
+--- a/runtime/doc/change.txt
++++ b/runtime/doc/change.txt
 @@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Nov 28
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
+-*change.txt*	For Vim version 9.2.  Last change: 2026 Nov 29
++*change.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -143,6 +143,7 @@ complete({startcol}, {matches}) none	set Insert mode completion
- complete_add({expr})		Number	add completion match
- complete_check()		Number	check for key typed during completion
- complete_info([{what}])		Dict	get current completion information
-+complete_refresh()		Number	refresh function source completion matches
- confirm({msg} [, {choices} [, {default} [, {type}]]])
- 				Number	number of choice picked by user
- copy({expr})			any	make a shallow copy of {expr}
-@@ -2071,6 +2072,31 @@ complete_check()					*complete_check()*
- 		Return type: |Number|
+@@ -254,15 +254,26 @@ If you prefer "cw" to include the space after a word, use this mapping: >
+ Alternatively use "caw" (see also |aw| and |cpo-z|).
  
+ 							*:c* *:ch* *:change*
+-:{range}c[hange][!]	Replace lines of text with some different text.
+-			Type a line containing only "." to stop replacing.
+-			Without {range}, this command changes only the current
+-			line.
++:[range]c[hange][!]
++{text}
++.
++			Replace [range] lines of text with some different
++			text.  A line containing only "." terminates the
++			replacement text.
++			If [range] is not given, the text will replace the
++			current line.
+ 			Adding [!] toggles 'autoindent' for the time this
+ 			command is executed.
+-			This command is not supported in |Vim9| script,
+-			because it is too easily confused with a variable
+-			name.
++			This command is not supported in |Vim9| script, because
++			it is too easily confused with a variable name.
++			See |ex-text-input|.
++
++:[range]c[hange][!] {count}
++{text}
++.
++			Replace {count} lines of text, starting with [range]
++			(default: current line |cmdline-ranges|), with some
++			different text.
  
-+complete_refresh()					*complete_refresh()*
-+		Refresh the Insert mode completion popup with new matches
-+		from the function sources in 'complete' that returned
-+		"refresh": "always".  See |complete-functions|.
-+		This is useful when such a source produces matches
-+		asynchronously, for example from a timer or a channel
-+		callback.
-+		Only works in Insert mode while a completion is active and
-+		at least one function source returned "refresh": "always".
-+		Returns |TRUE| when the matches were refreshed, |FALSE|
-+		otherwise.  Also returns |FALSE| when the completion was
-+		started in another window or buffer, when the cursor is
-+		no longer in the text that is being completed (for example
-+		when the callback runs after the user moved the cursor),
-+		when the text cannot be changed, or when the matches are
-+		still being collected.
-+		The text in the buffer is not changed, except that the
-+		text pre-inserted with 'completeopt' "preinsert" is
-+		updated for the new matches.  A match that was selected
-+		stays selected and inserted when it is still in the new
-+		list, otherwise the text that was typed is restored.
-+
-+		Return type: |Number|
-+
-+
- complete_info([{what}])					*complete_info()*
- 		Returns a |Dictionary| with information about Insert mode
- 		completion.  See |ins-completion|.
+ ==============================================================================
+ 3. Simple changes					*simple-change*
 diff --git a/runtime/doc/insert.txt b/runtime/doc/insert.txt
-index 8f9266e81..cf550222b 100644
+index cf550222b..0df668c2e 100644
 --- a/runtime/doc/insert.txt
 +++ b/runtime/doc/insert.txt
+@@ -2121,27 +2121,38 @@ too long when appending characters a line break is automatically inserted.
+ 9. Ex insert commands					*inserting-ex*
+ 
+ 							*:a* *:append*
+-:{range}a[ppend][!]	Insert several lines of text below the specified
+-			line.  If the {range} is missing, the text will be
+-			inserted after the current line.
++:[range]a[ppend][!]
++{text}
++.
++			Insert several lines of text after the specified line.
++			A line containing only "." terminates the inserted
++			text.
++			If [range] is not given, the text will be inserted
++			after the current line.
+ 			Adding [!] toggles 'autoindent' for the time this
+ 			command is executed.
+-			This command is not supported in |Vim9| script,
+-			because it is too easily confused with a variable
+-			name.
++			This command is not supported in |Vim9| script, because
++			it is too easily confused with a variable name.
++			See |ex-text-input|.
+ 
+ 							*:i* *:in* *:insert*
+-:{range}i[nsert][!]	Insert several lines of text above the specified
+-			line.  If the {range} is missing, the text will be
+-			inserted before the current line.
++:[range]i[nsert][!]
++{text}
++.
++			Insert several lines of text before the specified
++			line.  A line containing only "." terminates the
++			inserted text.
++			If [range] is not given, the text will be inserted
++			before the current line.
+ 			Adding [!] toggles 'autoindent' for the time this
+ 			command is executed.
+-			This command is not supported in |Vim9| script,
+-			because it is too easily confused with a variable
+-			name.
++			This command is not supported in |Vim9| script, because
++			it is too easily confused with a variable name.
++			See |ex-text-input|.
+ 
+-These two commands will keep on asking for lines, until you type a line
+-containing only a ".".  Watch out for lines starting with a backslash, see
++							*ex-text-input*
++When the `:append`, `:change` and `:insert` commands are used in a script,
++input lines starting with a backslash are joined to the previous line, see
+ |line-continuation|.
+ 
+ Text typed after a "|" command separator is used first.  So the following
+@@ -2154,7 +2165,7 @@ appends the following text, after the cursor line: >
+ 	one
+ 	two
+ <
+-In |Ex-mode|, when these commands are used with |:global| or |:vglobal| then
++In |Ex-mode|, when these commands are used with `:global` or `:vglobal` then
+ the lines are obtained from the text following the command.  Separate lines
+ with a NL escaped with a backslash: >
+ 	:global/abc/insert\
+@@ -2162,8 +2173,8 @@ with a NL escaped with a backslash: >
+ 	another line
+ The final "." is not needed then.
+ 
+-NOTE: ":append" and ":insert" don't work properly in between ":if" and
+-":endif", ":for" and ":endfor", ":while" and ":endwhile".
++NOTE: `:append`, `:change` and `:insert` don't work properly in between `:if` and
++`:endif`, `:for` and `:endfor`, `:while` and `:endwhile`.
+ 
+ 							*:start* *:startinsert*
+ :star[tinsert][!]	Start Insert mode just after executing this command.
+@@ -2181,7 +2192,8 @@ NOTE: ":append" and ":insert" don't work properly in between ":if" and
+ 			Can be used in an autocommand, example: >
+ 				:au BufEnter scratch stopinsert
+ <
+-					*replacing-ex* *:startreplace*
++							*replacing-ex*
++							*:startr* *:startreplace*
+ :startr[eplace][!]	Start Replace mode just after executing this command.
+ 			Works just like typing "R" in Normal mode.  When the
+ 			! is included it acts just like "$R" had been typed
+@@ -2191,7 +2203,7 @@ NOTE: ":append" and ":insert" don't work properly in between ":if" and
+ 			script that the replacement will only start after
+ 			the function or script is finished.
+ 
+-							*:startgreplace*
++							*:startg* *:startgreplace*
+ :startg[replace][!]	Just like |:startreplace|, but use Virtual Replace
+ 			mode, like with |gR|.
+ 
+diff --git a/runtime/doc/repeat.txt b/runtime/doc/repeat.txt
+index 69f10e576..09bb87882 100644
+--- a/runtime/doc/repeat.txt
++++ b/runtime/doc/repeat.txt
 @@ -1,4 +1,4 @@
--*insert.txt*	For Vim version 9.2.  Last change: 2026 Oct 25
-+*insert.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
+-*repeat.txt*	For Vim version 9.2.  Last change: 2026 Oct 13
++*repeat.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -1222,11 +1222,24 @@ that contains the List.  The Dict can have these items:
- 			(optional).
- 			The only value currently recognized is "always", the
- 			effect is that the function is called whenever the
--			leading text is changed.
-+			leading text is changed.  For a function source in
-+			'complete' it is also called when
-+			|complete_refresh()| is used.
-+			The item must be present in the returned Dict for
-+			every call, also when there are no matches.  When it
-+			is missing, or when a List or |v:none| is returned,
-+			the function is no longer called for this completion.
-+
-+When a function source in 'complete' produces matches asynchronously,
-+call |complete_refresh()| when the matches are available to update the
-+popup without waiting for the user to type another character.  A match
-+that was selected stays selected and inserted when it is still in the
-+new list, otherwise the text that was typed is restored.
+@@ -560,11 +560,11 @@ space at the end of a line is hard to see and may be accidentally deleted. >
+ In |Vim9| script the backslash can often be omitted, but not always.
+ See |vim9-line-continuation|.
  
- If you want to suppress the warning message for an empty result, return
- |v:none|.  This is useful to implement asynchronous completion with
--|complete()|.
-+|complete()|.  Note that returning |v:none| means the function is not
-+called again for this completion, see the "refresh" item above.
- 
- Other items are ignored.
- 
-diff --git a/runtime/doc/usr_41.txt b/runtime/doc/usr_41.txt
-index 308cf320f..019c41e42 100644
---- a/runtime/doc/usr_41.txt
-+++ b/runtime/doc/usr_41.txt
-@@ -1,4 +1,4 @@
--*usr_41.txt*	For Vim version 9.2.  Last change: 2026 Sep 30
-+*usr_41.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
- 
- 
- 		     VIM USER MANUAL	by Bram Moolenaar
-@@ -1160,6 +1160,7 @@ Insert mode completion:				*completion-functions*
- 	complete_add()		add to found matches
- 	complete_check()	check if completion should be aborted
- 	complete_info()		get current completion information
-+	complete_refresh()	refresh function source completion matches
- 	preinserted()		check if text is inserted after cursor
- 	pumvisible()		check if the popup menu is displayed
- 	pum_getpos()		position and size of popup menu if visible
-diff --git a/runtime/doc/version9.txt b/runtime/doc/version9.txt
-index d997e7f76..82e3d2ff9 100644
---- a/runtime/doc/version9.txt
-+++ b/runtime/doc/version9.txt
-@@ -1,4 +1,4 @@
--*version9.txt*	For Vim version 9.2.  Last change: 2026 Nov 21
-+*version9.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
- 
- 
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -52734,6 +52734,7 @@ Various syntax, indent and other plugins were added.
- Functions: ~
- 
- |ch_listen()|		listen on {address}
-+|complete_refresh()|	refresh completion after an async result arrives
- |getbgcolor()|		return background color as RGB value
- |getinfo()|		get definition of argument
- |image_add()|		add an image and return a handle
+-There is a problem with the ":append" and ":insert" commands: >
++There is a problem with the `:append`, `:change` and `:insert` commands: >
+    :1append
+    \asdf
+    .
+-The backslash is seen as a line-continuation symbol, thus this results in the
++The backslash is seen as a line-continuation symbol, so this results in the
+ command: >
+    :1appendasdf
+    .
