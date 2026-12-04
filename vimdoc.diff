@@ -1,20 +1,117 @@
 diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index caee27501..74919a39a 100644
+index 74919a39a..1543a4bd9 100644
 --- a/runtime/doc/builtin.txt
 +++ b/runtime/doc/builtin.txt
+@@ -143,7 +143,6 @@ complete({startcol}, {matches}) none	set Insert mode completion
+ complete_add({expr})		Number	add completion match
+ complete_check()		Number	check for key typed during completion
+ complete_info([{what}])		Dict	get current completion information
+-complete_refresh()		Number	refresh function source completion matches
+ confirm({msg} [, {choices} [, {default} [, {type}]]])
+ 				Number	number of choice picked by user
+ copy({expr})			any	make a shallow copy of {expr}
+@@ -2072,31 +2071,6 @@ complete_check()					*complete_check()*
+ 		Return type: |Number|
+ 
+ 
+-complete_refresh()					*complete_refresh()*
+-		Refresh the Insert mode completion popup with new matches
+-		from the function sources in 'complete' that returned
+-		"refresh": "always".  See |complete-functions|.
+-		This is useful when such a source produces matches
+-		asynchronously, for example from a timer or a channel
+-		callback.
+-		Only works in Insert mode while a completion is active and
+-		at least one function source returned "refresh": "always".
+-		Returns |TRUE| when the matches were refreshed, |FALSE|
+-		otherwise.  Also returns |FALSE| when the completion was
+-		started in another window or buffer, when the cursor is
+-		no longer in the text that is being completed (for example
+-		when the callback runs after the user moved the cursor),
+-		when the text cannot be changed, or when the matches are
+-		still being collected.
+-		The text in the buffer is not changed, except that the
+-		text pre-inserted with 'completeopt' "preinsert" is
+-		updated for the new matches.  A match that was selected
+-		stays selected and inserted when it is still in the new
+-		list, otherwise the text that was typed is restored.
+-
+-		Return type: |Number|
+-
+-
+ complete_info([{what}])					*complete_info()*
+ 		Returns a |Dictionary| with information about Insert mode
+ 		completion.  See |ins-completion|.
+diff --git a/runtime/doc/insert.txt b/runtime/doc/insert.txt
+index 0df668c2e..17f91a1b7 100644
+--- a/runtime/doc/insert.txt
++++ b/runtime/doc/insert.txt
 @@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 03
+-*insert.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
++*insert.txt*	For Vim version 9.2.  Last change: 2026 Oct 25
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -7247,6 +7247,9 @@ listener_add({callback} [, {buf} [, {options}]])	*listener_add()*
- 				the deletion was done
- 		    added	negative, number of lines deleted
- 		    col		1
-+		When every line is deleted one empty line remains and is
-+		reported as changed, thus deleting all four lines gives
-+		"added" -3.
- 		When lines are changed:
- 		    lnum	the first changed line
- 		    end		the line below the last changed line
+@@ -1222,24 +1222,11 @@ that contains the List.  The Dict can have these items:
+ 			(optional).
+ 			The only value currently recognized is "always", the
+ 			effect is that the function is called whenever the
+-			leading text is changed.  For a function source in
+-			'complete' it is also called when
+-			|complete_refresh()| is used.
+-			The item must be present in the returned Dict for
+-			every call, also when there are no matches.  When it
+-			is missing, or when a List or |v:none| is returned,
+-			the function is no longer called for this completion.
+-
+-When a function source in 'complete' produces matches asynchronously,
+-call |complete_refresh()| when the matches are available to update the
+-popup without waiting for the user to type another character.  A match
+-that was selected stays selected and inserted when it is still in the
+-new list, otherwise the text that was typed is restored.
++			leading text is changed.
+ 
+ If you want to suppress the warning message for an empty result, return
+ |v:none|.  This is useful to implement asynchronous completion with
+-|complete()|.  Note that returning |v:none| means the function is not
+-called again for this completion, see the "refresh" item above.
++|complete()|.
+ 
+ Other items are ignored.
+ 
+diff --git a/runtime/doc/usr_41.txt b/runtime/doc/usr_41.txt
+index 019c41e42..308cf320f 100644
+--- a/runtime/doc/usr_41.txt
++++ b/runtime/doc/usr_41.txt
+@@ -1,4 +1,4 @@
+-*usr_41.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
++*usr_41.txt*	For Vim version 9.2.  Last change: 2026 Sep 30
+ 
+ 
+ 		     VIM USER MANUAL	by Bram Moolenaar
+@@ -1160,7 +1160,6 @@ Insert mode completion:				*completion-functions*
+ 	complete_add()		add to found matches
+ 	complete_check()	check if completion should be aborted
+ 	complete_info()		get current completion information
+-	complete_refresh()	refresh function source completion matches
+ 	preinserted()		check if text is inserted after cursor
+ 	pumvisible()		check if the popup menu is displayed
+ 	pum_getpos()		position and size of popup menu if visible
+diff --git a/runtime/doc/version9.txt b/runtime/doc/version9.txt
+index 82e3d2ff9..d997e7f76 100644
+--- a/runtime/doc/version9.txt
++++ b/runtime/doc/version9.txt
+@@ -1,4 +1,4 @@
+-*version9.txt*	For Vim version 9.2.  Last change: 2026 Dec 01
++*version9.txt*	For Vim version 9.2.  Last change: 2026 Nov 21
+ 
+ 
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -52734,7 +52734,6 @@ Various syntax, indent and other plugins were added.
+ Functions: ~
+ 
+ |ch_listen()|		listen on {address}
+-|complete_refresh()|	refresh completion after an async result arrives
+ |getbgcolor()|		return background color as RGB value
+ |getinfo()|		get definition of argument
+ |image_add()|		add an image and return a handle
