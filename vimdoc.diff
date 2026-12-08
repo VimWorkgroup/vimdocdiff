@@ -1,103 +1,65 @@
-diff --git a/runtime/doc/netbeans.txt b/runtime/doc/netbeans.txt
-index 4803e9749..6c88d00cb 100644
---- a/runtime/doc/netbeans.txt
-+++ b/runtime/doc/netbeans.txt
+diff --git a/runtime/doc/quickref.txt b/runtime/doc/quickref.txt
+index f163adbf1..b090970a7 100644
+--- a/runtime/doc/quickref.txt
++++ b/runtime/doc/quickref.txt
 @@ -1,4 +1,4 @@
--*netbeans.txt*	For Vim version 9.2.  Last change: 2026 Apr 09
-+*netbeans.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
- 
- 
- 		  VIM REFERENCE MANUAL	  by Gordon Prieur et al.
-@@ -37,31 +37,29 @@ in such a way that any IDE can use it to integrate Vim.
- The NetBeans protocol of Vim is a text based communication protocol, over a
- classical TCP socket.  There is no dependency on Java or NetBeans.  Any
- language or environment providing a socket interface can control Vim using
--this protocol.  There are existing implementations in C, C++, Python and Java.
-+this protocol.  There have been implementations in C, C++, Python and Java.
- The name NetBeans is kept today for historical reasons.
- 
--Active project using the NetBeans protocol of Vim:
--- Eclim, (dead link) eclim.org/
--
--VimIntegration, description of various projects doing Vim Integration:
--	(dead link) www.freehackers.org/VimIntegration
--
--Projects using the NetBeans protocol of Vim are or were:
--- Agide, an IDE for the AAP project, written in Python (now replaced by
--  |:Termdebug|): http://www.a-a-p.org (link now dead)
-+Projects using Vim's NetBeans protocol are or were:
-+- Agide, an IDE for the AAP project, written in Python (replaced by
-+  |:Termdebug|):
-+	https://web.archive.org/web/20251129095010/http://www.a-a-p.org
- - Clewn, a gdb integration into Vim, written in C:
- 	http://clewn.sourceforge.net/
-+- Eclim, Eclipse integration for Vim using the NetBeans protocol (end-of-life,
-+  superseded by LSP-based alternatives):
-+	https://web.archive.org/web/20250618052404/http://eclim.org/
-+- PIDA, IDE written in Python integrating Vim:
-+	https://web.archive.org/web/20110726015010/http://pida.co.uk
- - Pyclewn, a gdb integration into Vim, written in Python:
- 	http://pyclewn.sourceforge.net/
- - VimWrapper, library to easy Vim integration into IDE:
--	(dead link) freehackers.org/VimWrapper
--Outdated projects (links don't work):
-+	https://web.archive.org/web/20210513032817/https://www.freehackers.org/VimWrapper
- - VimPlugin, integration of Vim inside Eclipse:
- 	http://vimplugin.sourceforge.net/wiki/pmwiki.php
--- PIDA, IDE written in Python integrating Vim:
--	http://pida.co.uk/
- 
--Check the specific project pages to see how to use Vim with these projects.
-+An archived site that described various projects doing Vim Integration:
-+	https://web.archive.org/web/20220815203427/https://www.freehackers.org/VimIntegration
- 
- An alternative is to use a channel, see |channel|.
- 
-@@ -134,7 +132,7 @@ Without it the toolbar and signs will be disabled.
- 
- The XPM library is provided by Arnaud Le Hors of the French National Institute
- for Research in Computer Science and Control.  It can be downloaded from
--https://ftp.nluug.nl/ftp/windowing/X/contrib/libraries/.  The current release,
-+https://ftp.nluug.nl/windowing/X/contrib/libraries/.  The current release,
- as of this writing, is xpm-3.4k-solaris.tgz, which is a gzip'ed tar file.  If
- you create the directory /usr/local/xpm and untar the file there you can use
- the uncommented lines in the Makefile without changing them.  If you use
-@@ -262,8 +260,8 @@ connection has been established.
- The communication between the Vim Controller and Vim uses plain text
- messages.  This protocol was first designed to work with the external editor
- module of NetBeans.  Later it was extended to work with Agide (A-A-P GUI IDE,
--formerly http://www.a-a-p.org, link now dead) and then with other IDE.
--The extensions are marked with "version 2.1".
-+https://web.archive.org/web/20251129095010/http://www.a-a-p.org) and then with
-+other IDEs.  The extensions are marked with "version 2.1".
- 
- Version 2.2 of the protocol has several minor changes which should only affect
- NetBeans users (ie, not Agide users).  However, a bug was fixed which could
-diff --git a/runtime/doc/spell.txt b/runtime/doc/spell.txt
-index df8f4e9c8..f991525e9 100644
---- a/runtime/doc/spell.txt
-+++ b/runtime/doc/spell.txt
-@@ -1,4 +1,4 @@
--*spell.txt*	For Vim version 9.2.  Last change: 2026 Jul 25
-+*spell.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
+-*quickref.txt*	For Vim version 9.2.  Last change: 2026 Oct 31
++*quickref.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -512,7 +512,7 @@ files are zip files which contain the .aff and .dic files.  You should be able
- to find them here:
- 	https://extensions.openoffice.org/en/search@f[0]=field_project_application%253A1&f[1]=field_project_tags%253A94.html
- The older, OpenOffice 2 files may be used if this doesn't work:
--	http://wiki.services.openoffice.org/wiki/Dictionaries
-+	https://wiki.openoffice.org/wiki/Dictionaries
- You can also use a plain word list.  The results are the same, the choice
- depends on what word lists you can find.
+@@ -1248,7 +1248,7 @@ Context-sensitive completion on the command-line:
+ |-w|	-w {scriptout}	    write typed chars to file {scriptout} (append)
+ |-W|	-W {scriptout}	    write typed chars to file {scriptout} (overwrite)
+ |-T|	-T {terminal}	    set terminal name
+-|-d|	-d {device}	    Amiga: open {device} to be used as a console
++|-dev|	-dev {device}	    Amiga: open {device} to be used as a console
+ |-u|	-u {vimrc}	    read inits from {vimrc} instead of other inits
+ |-U|	-U {gvimrc}	    idem, for when starting the GUI
+ |-i|	-i {viminfo}	    read info from {viminfo} instead of other files
+diff --git a/runtime/doc/starting.txt b/runtime/doc/starting.txt
+index 996d24e69..931640476 100644
+--- a/runtime/doc/starting.txt
++++ b/runtime/doc/starting.txt
+@@ -1,4 +1,4 @@
+-*starting.txt*	For Vim version 9.2.  Last change: 2026 Nov 15
++*starting.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
  
-@@ -793,7 +793,7 @@ them before the Vim word list is made.  The tools for this can be found in the
- The format for the affix and word list files is based on what Myspell uses
- (the spell checker of Mozilla and OpenOffice.org).  A description can be found
- here:
--	http://lingucomponent.openoffice.org/affix.readme
-+	https://www.openoffice.org/lingucomponent/affix.readme
- Note that affixes are case sensitive, this isn't obvious from the description.
  
- Vim supports quite a few extras.  They are described below |spell-affix-vim|.
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -459,14 +459,12 @@ a slash.  Thus "-R" means recovery and "-/R" readonly.
+ -d		Start in diff mode, like |vimdiff|.
+ 		{not available when compiled without the |+diff| feature}
+ 
+--d {device}	Only on the Amiga and when not compiled with the |+diff|
+-		feature.  Works like "-dev".
+ 							*-dev*
+ -dev {device}	Only on the Amiga: The {device} is opened to be used for
+ 		editing.
+ 		Normally you would use this to set the window position and
+-		size: "-d con:x/y/width/height", e.g.,
+-		"-d con:30/10/600/150".  But you can also use it to start
++		size: "-dev con:x/y/width/height", e.g.,
++		"-dev con:30/10/600/150".  But you can also use it to start
+ 		editing on another device, e.g., AUX:.
+ 							*-f*
+ -f		GUI: Do not disconnect from the program that started Vim.
+diff --git a/runtime/doc/vi_diff.txt b/runtime/doc/vi_diff.txt
+index 7b85800ad..111ab0d3f 100644
+--- a/runtime/doc/vi_diff.txt
++++ b/runtime/doc/vi_diff.txt
+@@ -1,4 +1,4 @@
+-*vi_diff.txt*	For Vim version 9.2.  Last change: 2026 Jun 22
++*vi_diff.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
+ 
+ 
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -1203,8 +1203,6 @@ Only Vim is able to accept options in between and after the file names.
+ 		loading the edit buffer.
+ 		Vim: allow up to 10 "-c" arguments
+ 
+--d {device}	Vim: Use {device} for I/O (Amiga only). {only when compiled
+-		without the |+diff| feature}
+ -d		Vim: start with 'diff' set. |vimdiff|
+ 
+ -dev {device}	Vim: Use {device} for I/O (Amiga only).
