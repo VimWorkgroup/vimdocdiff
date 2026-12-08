@@ -1,65 +1,23 @@
-diff --git a/runtime/doc/quickref.txt b/runtime/doc/quickref.txt
-index f163adbf1..b090970a7 100644
---- a/runtime/doc/quickref.txt
-+++ b/runtime/doc/quickref.txt
+diff --git a/runtime/doc/channel.txt b/runtime/doc/channel.txt
+index cd9cb6855..a90a3945b 100644
+--- a/runtime/doc/channel.txt
++++ b/runtime/doc/channel.txt
 @@ -1,4 +1,4 @@
--*quickref.txt*	For Vim version 9.2.  Last change: 2026 Oct 31
-+*quickref.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
+-*channel.txt*	For Vim version 9.2.  Last change: 2026 Nov 29
++*channel.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -1248,7 +1248,7 @@ Context-sensitive completion on the command-line:
- |-w|	-w {scriptout}	    write typed chars to file {scriptout} (append)
- |-W|	-W {scriptout}	    write typed chars to file {scriptout} (overwrite)
- |-T|	-T {terminal}	    set terminal name
--|-d|	-d {device}	    Amiga: open {device} to be used as a console
-+|-dev|	-dev {device}	    Amiga: open {device} to be used as a console
- |-u|	-u {vimrc}	    read inits from {vimrc} instead of other inits
- |-U|	-U {gvimrc}	    idem, for when starting the GUI
- |-i|	-i {viminfo}	    read info from {viminfo} instead of other files
-diff --git a/runtime/doc/starting.txt b/runtime/doc/starting.txt
-index 996d24e69..931640476 100644
---- a/runtime/doc/starting.txt
-+++ b/runtime/doc/starting.txt
-@@ -1,4 +1,4 @@
--*starting.txt*	For Vim version 9.2.  Last change: 2026 Nov 15
-+*starting.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
- 
- 
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -459,14 +459,12 @@ a slash.  Thus "-R" means recovery and "-/R" readonly.
- -d		Start in diff mode, like |vimdiff|.
- 		{not available when compiled without the |+diff| feature}
- 
---d {device}	Only on the Amiga and when not compiled with the |+diff|
--		feature.  Works like "-dev".
- 							*-dev*
- -dev {device}	Only on the Amiga: The {device} is opened to be used for
- 		editing.
- 		Normally you would use this to set the window position and
--		size: "-d con:x/y/width/height", e.g.,
--		"-d con:30/10/600/150".  But you can also use it to start
-+		size: "-dev con:x/y/width/height", e.g.,
-+		"-dev con:30/10/600/150".  But you can also use it to start
- 		editing on another device, e.g., AUX:.
- 							*-f*
- -f		GUI: Do not disconnect from the program that started Vim.
-diff --git a/runtime/doc/vi_diff.txt b/runtime/doc/vi_diff.txt
-index 7b85800ad..111ab0d3f 100644
---- a/runtime/doc/vi_diff.txt
-+++ b/runtime/doc/vi_diff.txt
-@@ -1,4 +1,4 @@
--*vi_diff.txt*	For Vim version 9.2.  Last change: 2026 Jun 22
-+*vi_diff.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
- 
- 
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -1203,8 +1203,6 @@ Only Vim is able to accept options in between and after the file names.
- 		loading the edit buffer.
- 		Vim: allow up to 10 "-c" arguments
- 
---d {device}	Vim: Use {device} for I/O (Amiga only). {only when compiled
--		without the |+diff| feature}
- -d		Vim: start with 'diff' set. |vimdiff|
- 
- -dev {device}	Vim: Use {device} for I/O (Amiga only).
+@@ -190,8 +190,10 @@ unreachable on the network.
+ 	"nl"   - Use messages that end in a NL character
+ 	"raw"  - Use raw messages
+ 	"blob" - Use raw messages and pass callback data as a |Blob|
+-	"lsp"  - Use language server protocol encoding
+-	"dap"  - Use debug adapter protocol encoding
++	"lsp"  - Use language server protocol encoding, see
++		 |language-server-protocol|
++	"dap"  - Use debug adapter protocol encoding, see
++		 |debug-adapter-protocol|
+ 						*channel-callback* *E921*
+ "callback"	A function that is called when a message is received that is
+ 		not handled otherwise (e.g. a JSON message with ID zero).  It
