@@ -1,92 +1,103 @@
-diff --git a/runtime/doc/if_mzsch.txt b/runtime/doc/if_mzsch.txt
-index 3f38bae73..809d98a2f 100644
---- a/runtime/doc/if_mzsch.txt
-+++ b/runtime/doc/if_mzsch.txt
+diff --git a/runtime/doc/netbeans.txt b/runtime/doc/netbeans.txt
+index 4803e9749..6c88d00cb 100644
+--- a/runtime/doc/netbeans.txt
++++ b/runtime/doc/netbeans.txt
 @@ -1,4 +1,4 @@
--*if_mzsch.txt*	For Vim version 9.2.  Last change: 2026 Feb 14
-+*if_mzsch.txt*	For Vim version 9.2.  Last change: 2026 Dec 06
+-*netbeans.txt*	For Vim version 9.2.  Last change: 2026 Apr 09
++*netbeans.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
  
  
- 		  VIM REFERENCE MANUAL	  by Sergey Khorev
-@@ -18,10 +18,10 @@ The MzScheme Interface to Vim				*mzscheme* *MzScheme*
- {only available when Vim was compiled with the |+mzscheme| feature}
+ 		  VIM REFERENCE MANUAL	  by Gordon Prieur et al.
+@@ -37,31 +37,29 @@ in such a way that any IDE can use it to integrate Vim.
+ The NetBeans protocol of Vim is a text based communication protocol, over a
+ classical TCP socket.  There is no dependency on Java or NetBeans.  Any
+ language or environment providing a socket interface can control Vim using
+-this protocol.  There are existing implementations in C, C++, Python and Java.
++this protocol.  There have been implementations in C, C++, Python and Java.
+ The name NetBeans is kept today for historical reasons.
  
- Based on the work of Brent Fulgham.
--Dynamic loading added by Sergey Khorev
-+Dynamic loading added by Sergey Khorev.
+-Active project using the NetBeans protocol of Vim:
+-- Eclim, (dead link) eclim.org/
+-
+-VimIntegration, description of various projects doing Vim Integration:
+-	(dead link) www.freehackers.org/VimIntegration
+-
+-Projects using the NetBeans protocol of Vim are or were:
+-- Agide, an IDE for the AAP project, written in Python (now replaced by
+-  |:Termdebug|): http://www.a-a-p.org (link now dead)
++Projects using Vim's NetBeans protocol are or were:
++- Agide, an IDE for the AAP project, written in Python (replaced by
++  |:Termdebug|):
++	https://web.archive.org/web/20251129095010/http://www.a-a-p.org
+ - Clewn, a gdb integration into Vim, written in C:
+ 	http://clewn.sourceforge.net/
++- Eclim, Eclipse integration for Vim using the NetBeans protocol (end-of-life,
++  superseded by LSP-based alternatives):
++	https://web.archive.org/web/20250618052404/http://eclim.org/
++- PIDA, IDE written in Python integrating Vim:
++	https://web.archive.org/web/20110726015010/http://pida.co.uk
+ - Pyclewn, a gdb integration into Vim, written in Python:
+ 	http://pyclewn.sourceforge.net/
+ - VimWrapper, library to easy Vim integration into IDE:
+-	(dead link) freehackers.org/VimWrapper
+-Outdated projects (links don't work):
++	https://web.archive.org/web/20210513032817/https://www.freehackers.org/VimWrapper
+ - VimPlugin, integration of Vim inside Eclipse:
+ 	http://vimplugin.sourceforge.net/wiki/pmwiki.php
+-- PIDA, IDE written in Python integrating Vim:
+-	http://pida.co.uk/
  
- MzScheme and PLT Scheme names have been rebranded as Racket.  For more
--information please check http://racket-lang.org
-+information please check http://racket-lang.org.
+-Check the specific project pages to see how to use Vim with these projects.
++An archived site that described various projects doing Vim Integration:
++	https://web.archive.org/web/20220815203427/https://www.freehackers.org/VimIntegration
  
- Futures and places of Racket version 5.x up to and including 5.3.1 do not
- work correctly with processes created by Vim.
-@@ -30,7 +30,7 @@ disabled: >
-   ./configure --disable-futures --disable-places --prefix=your-install-prefix
+ An alternative is to use a channel, see |channel|.
  
- To speed up the process, you might also want to use --disable-gracket and
----disable-docs
-+--disable-docs.
+@@ -134,7 +132,7 @@ Without it the toolbar and signs will be disabled.
  
- ==============================================================================
- 1. Commands						*mzscheme-commands*
-@@ -57,8 +57,7 @@ To speed up the process, you might also want to use --disable-gracket and
- :[range]mzf[ile] {file}	Execute the MzScheme script in {file}.
+ The XPM library is provided by Arnaud Le Hors of the French National Institute
+ for Research in Computer Science and Control.  It can be downloaded from
+-https://ftp.nluug.nl/ftp/windowing/X/contrib/libraries/.  The current release,
++https://ftp.nluug.nl/windowing/X/contrib/libraries/.  The current release,
+ as of this writing, is xpm-3.4k-solaris.tgz, which is a gzip'ed tar file.  If
+ you create the directory /usr/local/xpm and untar the file there you can use
+ the uncommented lines in the Makefile without changing them.  If you use
+@@ -262,8 +260,8 @@ connection has been established.
+ The communication between the Vim Controller and Vim uses plain text
+ messages.  This protocol was first designed to work with the external editor
+ module of NetBeans.  Later it was extended to work with Agide (A-A-P GUI IDE,
+-formerly http://www.a-a-p.org, link now dead) and then with other IDE.
+-The extensions are marked with "version 2.1".
++https://web.archive.org/web/20251129095010/http://www.a-a-p.org) and then with
++other IDEs.  The extensions are marked with "version 2.1".
  
- All of these commands do essentially the same thing - they execute a piece of
--MzScheme code, with the "current range" set to the given line
--range.
-+MzScheme code, with the "current range" set to the given line range.
+ Version 2.2 of the protocol has several minor changes which should only affect
+ NetBeans users (ie, not Agide users).  However, a bug was fixed which could
+diff --git a/runtime/doc/spell.txt b/runtime/doc/spell.txt
+index df8f4e9c8..f991525e9 100644
+--- a/runtime/doc/spell.txt
++++ b/runtime/doc/spell.txt
+@@ -1,4 +1,4 @@
+-*spell.txt*	For Vim version 9.2.  Last change: 2026 Jul 25
++*spell.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
  
- In the case of :mzscheme, the code to execute is in the command-line.
- In the case of :mzfile, the code to execute is the contents of the given file.
-@@ -183,7 +182,7 @@ Common
-     (set-option {string} [buffer-or-window])
- 				    Set a Vim option.  String must have option
- 				    setting form (like optname=optval, or
--				    optname+=optval, etc.) When called with
-+				    optname+=optval, etc.).  When called with
- 				    {buffer} or {window} the local option will
- 				    be set.  The symbol 'global can be passed
- 				    as {buffer-or-window}.  Then |:setglobal|
-@@ -202,7 +201,7 @@ Buffers							 *mzscheme-buffer*
- 				    argument is optional.  If omitted, the
- 				    current buffer will be used.
-     (get-buff-line-list {start} {end} [buffer])
--				    Get a list of lines in a buffer.  {Start}
-+				    Get a list of lines in a buffer.  {start}
- 				    and {end} are 1-based and inclusive.
-     (set-buff-line-list {start} {end} {string-list} [buffer])
- 				    Set a list of lines in a buffer.  If
-@@ -224,7 +223,7 @@ Buffers							 *mzscheme-buffer*
-     (get-next-buff [buffer])	    Get next buffer.
-     (get-prev-buff [buffer])	    Get previous buffer.  Return #f when there
- 				    are no more buffers.
--    (open-buff {filename})	    Open a new buffer (for file "name")
-+    (open-buff {filename})	    Open a new buffer (for file {filename})
-     (get-buff-by-name {buffername}) Get a buffer by its filename or #f
- 					if there is no such buffer.
-     (get-buff-by-num {buffernum})   Get a buffer by its number (return #f if
-@@ -239,11 +238,11 @@ Windows							    *mzscheme-window*
-     (win-count)			    Get count of windows.
-     (get-win-num [window])	    Get window number.
-     (get-win-by-num {windownum})    Get window by its number.
--    (get-win-buffer	[window])   Get the buffer for a given window.
-+    (get-win-buffer [window])	    Get the buffer for a given window.
-     (get-win-height [window])
-     (set-win-height {height} [window])  Get/Set height of window.
-     (get-win-width [window])
--    (set-win-width {width} [window])Get/Set width of window.
-+    (set-win-width {width} [window])  Get/Set width of window.
-     (get-win-list [buffer])	    Get list of windows for a buffer.
-     (get-cursor [window])	    Get cursor position in a window as
- 				    a pair (linenr . column).
-@@ -280,7 +279,7 @@ output then includes |+mzscheme/dyn|.
- This means that Vim will search for the MzScheme DLL files only when needed.
- When you don't use the MzScheme interface you don't need them, thus you can
- use Vim without these DLL files.
--NOTE: Newer version of MzScheme (Racket) require earlier (trampolined)
-+NOTE: Newer versions of MzScheme (Racket) require earlier (trampolined)
- initialisation via scheme_main_setup.  So Vim always loads the MzScheme DLL at
- startup if possible.  This may make Vim startup slower.
  
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -512,7 +512,7 @@ files are zip files which contain the .aff and .dic files.  You should be able
+ to find them here:
+ 	https://extensions.openoffice.org/en/search@f[0]=field_project_application%253A1&f[1]=field_project_tags%253A94.html
+ The older, OpenOffice 2 files may be used if this doesn't work:
+-	http://wiki.services.openoffice.org/wiki/Dictionaries
++	https://wiki.openoffice.org/wiki/Dictionaries
+ You can also use a plain word list.  The results are the same, the choice
+ depends on what word lists you can find.
+ 
+@@ -793,7 +793,7 @@ them before the Vim word list is made.  The tools for this can be found in the
+ The format for the affix and word list files is based on what Myspell uses
+ (the spell checker of Mozilla and OpenOffice.org).  A description can be found
+ here:
+-	http://lingucomponent.openoffice.org/affix.readme
++	https://www.openoffice.org/lingucomponent/affix.readme
+ Note that affixes are case sensitive, this isn't obvious from the description.
+ 
+ Vim supports quite a few extras.  They are described below |spell-affix-vim|.
