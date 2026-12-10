@@ -1,77 +1,27 @@
-diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index 1543a4bd9..db90b231d 100644
---- a/runtime/doc/builtin.txt
-+++ b/runtime/doc/builtin.txt
-@@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 03
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 09
+diff --git a/runtime/doc/editing.txt b/runtime/doc/editing.txt
+index 5d00c8363..8c19de14b 100644
+--- a/runtime/doc/editing.txt
++++ b/runtime/doc/editing.txt
+@@ -1869,7 +1869,7 @@ There are three different types of searching:
+ <   This searches the same directories, but in a different order.
  
+    Note that completion for ":find", ":sfind", and ":tabfind" commands do not
+-   currently work with 'path' items that contain a URL or use the double star
+-   with depth limiter (/usr/**2) or upward search (;) notations.
++   currently work with 'path' items that contain a URL or use the upward
++   search (;) notation.
  
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -13699,7 +13699,7 @@ all_builtin_terms	Compiled with all builtin terminals enabled. (always
- amiga			Amiga version of Vim.
- android			Android version of Vim. *android*
- arabic			Compiled with Arabic support |Arabic|.
--arp			Compiled with ARP support (Amiga).
-+arp			Support for ARP (Amiga) was removed.
- autocmd			Compiled with autocommand support. (always true)
- autochdir		Compiled with support for 'autochdir'
- autoservername		Automatically enable |clientserver|
-diff --git a/runtime/doc/os_amiga.txt b/runtime/doc/os_amiga.txt
-index a77707994..90f2aaf36 100644
---- a/runtime/doc/os_amiga.txt
-+++ b/runtime/doc/os_amiga.txt
-@@ -1,4 +1,4 @@
--*os_amiga.txt*	For Vim version 9.2.  Last change: 2026 Feb 14
-+*os_amiga.txt*	For Vim version 9.2.  Last change: 2026 Dec 09
- 
- 
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -15,9 +15,7 @@ Installation on the Amiga:
-   look for the file "VIM:doc/help.txt" (for the help command).
-   Setting the environment variable $VIM also works.  And the other way around:
-   when $VIM used and it is not defined, "VIM:" is used.
--- With DOS 1.3 or earlier: Put "arp.library" in "libs:".  Vim must have been
--  compiled with the |+ARP| feature enabled.  Make sure that newcli and run are
--  in "C:" (for executing external commands).
-+- Make sure that newcli and run are in "C:" (for executing external commands).
- - Put a shell that accepts a command with "-c" (e.g. "Csh" from Fish disk
-   624) in "c:" or in any other directory that is in your search path (for
-   executing external commands).
-diff --git a/runtime/doc/various.txt b/runtime/doc/various.txt
-index 051760920..4010b83a0 100644
---- a/runtime/doc/various.txt
-+++ b/runtime/doc/various.txt
-@@ -1,4 +1,4 @@
--*various.txt*	For Vim version 9.2.  Last change: 2026 Sep 30
-+*various.txt*	For Vim version 9.2.  Last change: 2026 Dec 09
- 
- 
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -362,7 +362,7 @@ g8			Print the hex values of the bytes used in the
- 
- 							*+feature-list*
-    *+acl*		|ACL| support included
--   *+ARP*		Amiga only: ARP support included
-+-  *+ARP*		Amiga ARP support (removed since 9.2.1505)
- H  *+arabic*		|Arabic| language support
- N  *+autochdir*		support 'autochdir' option
- T  *+autocmd*		|:autocmd|, automatic commands.  Always enabled since
+  vim:tw=78:ts=8:noet:ft=help:norl:
 diff --git a/runtime/doc/version9.txt b/runtime/doc/version9.txt
-index d997e7f76..45f6ba3ff 100644
+index 45f6ba3ff..06f186d67 100644
 --- a/runtime/doc/version9.txt
 +++ b/runtime/doc/version9.txt
-@@ -1,4 +1,4 @@
--*version9.txt*	For Vim version 9.2.  Last change: 2026 Nov 21
-+*version9.txt*	For Vim version 9.2.  Last change: 2026 Dec 09
+@@ -52664,6 +52664,8 @@ Other ~
+ - 'tagfunc' is now also used for :tag completion.
+ - 'completeopt' takes the new value "pathopt" to make the file name completion
+   consult the 'path' option |i_CTRL-X_CTRL-F|.
++- Completion for |:find| and |:cd| now handles the "**N" depth limiter in
++  'path' and 'cdpath'.
  
- 
- 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -52725,6 +52725,7 @@ Changed ~
-   'comments'.
- - |:delete| accepts |ex-flags| after the register and count also without
-   white space.
-+- Amiga: Removed arp support as of 9.2.1505.
- 
- 							*added-9.3*
- Added ~
+ Platform specific ~
+ -----------------
