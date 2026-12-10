@@ -1,23 +1,21 @@
-diff --git a/runtime/doc/channel.txt b/runtime/doc/channel.txt
-index cd9cb6855..a90a3945b 100644
---- a/runtime/doc/channel.txt
-+++ b/runtime/doc/channel.txt
+diff --git a/runtime/doc/remote.txt b/runtime/doc/remote.txt
+index be4659442..1b44a2e41 100644
+--- a/runtime/doc/remote.txt
++++ b/runtime/doc/remote.txt
 @@ -1,4 +1,4 @@
--*channel.txt*	For Vim version 9.2.  Last change: 2026 Nov 29
-+*channel.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
+-*remote.txt*	For Vim version 9.2.  Last change: 2026 Nov 18
++*remote.txt*	For Vim version 9.2.  Last change: 2026 Dec 09
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -190,8 +190,10 @@ unreachable on the network.
- 	"nl"   - Use messages that end in a NL character
- 	"raw"  - Use raw messages
- 	"blob" - Use raw messages and pass callback data as a |Blob|
--	"lsp"  - Use language server protocol encoding
--	"dap"  - Use debug adapter protocol encoding
-+	"lsp"  - Use language server protocol encoding, see
-+		 |language-server-protocol|
-+	"dap"  - Use debug adapter protocol encoding, see
-+		 |debug-adapter-protocol|
- 						*channel-callback* *E921*
- "callback"	A function that is called when a message is received that is
- 		not handled otherwise (e.g. a JSON message with ID zero).  It
+@@ -210,6 +210,10 @@ An empty --servername argument will cause the command server to be disabled.
+ To send commands to a Vim server from another application, read the source
+ file src/if_xcmdsrv.c, it contains some hints about the protocol used.
+ 
++							*x11-clientserver-gtk4*
++When using the GTK4 GUI, the X11 clientserver is not supported, and instead
++the clientserver backend will default to the socketserver.
++
+ ==============================================================================
+ 3. Win32 specific items					*w32-clientserver*
+ 
