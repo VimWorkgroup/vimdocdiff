@@ -1,90 +1,19 @@
-diff --git a/runtime/doc/help.txt b/runtime/doc/help.txt
-index b8f9e8dc9..2c3632963 100644
---- a/runtime/doc/help.txt
-+++ b/runtime/doc/help.txt
+diff --git a/runtime/doc/syntax.txt b/runtime/doc/syntax.txt
+index 202245cf1..59f461d25 100644
+--- a/runtime/doc/syntax.txt
++++ b/runtime/doc/syntax.txt
 @@ -1,4 +1,4 @@
--*help.txt*	For Vim version 9.2.  Last change: 2026 Feb 14
-+*help.txt*	For Vim version 9.2.  Last change: 2026 Dec 16
- 
- 			VIM - main help file
- 									 k
-@@ -88,12 +88,12 @@ Tuning Vim ~
- |usr_42.txt|  Add new menus
- |usr_43.txt|  Using filetypes
- |usr_44.txt|  Your own syntax highlighted
--|usr_45.txt|  Select your language
-+|usr_45.txt|  Select your language (locale)
- 
- Writing Vim scripts ~
- |usr_50.txt|  Advanced Vim script writing
--|usr_51.txt|  Create a plugin
--|usr_52.txt|  Write plugins using Vim9 script
-+|usr_51.txt|  Write plugins
-+|usr_52.txt|  Write larger plugins
- 
- Making Vim Run ~
- |usr_90.txt|  Installing Vim
-diff --git a/runtime/doc/usr_30.txt b/runtime/doc/usr_30.txt
-index cae374996..7eec9094a 100644
---- a/runtime/doc/usr_30.txt
-+++ b/runtime/doc/usr_30.txt
-@@ -1,4 +1,4 @@
--*usr_30.txt*	For Vim version 9.2.  Last change: 2026 May 23
-+*usr_30.txt*	For Vim version 9.2.  Last change: 2026 Dec 16
+-*syntax.txt*	For Vim version 9.2.  Last change: 2026 Nov 23
++*syntax.txt*	For Vim version 9.2.  Last change: 2026 Dec 17
  
  
- 		     VIM USER MANUAL	by Bram Moolenaar
-@@ -12,7 +12,7 @@ program and directly jump to reported errors.  Automatically set the indent
- for many languages and format comments.
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -5397,7 +5397,7 @@ region does have a start pattern "\/*" and an end pattern "*\/".
+ The "maxlines" argument can be used to restrict the search to a number of
+ lines.	The "minlines" argument can be used to at least start a number of
+ lines back (e.g., for when there is some construct that only takes a few
+-lines, but it hard to sync on).
++lines, but it is hard to sync on).
  
- |30.1|	Compiling
--|30.2|	Indenting C files
-+|30.2|	Indenting C style text
- |30.3|	Automatic indenting
- |30.4|	Other indenting
- |30.5|	Tabs and spaces
-diff --git a/runtime/doc/usr_toc.txt b/runtime/doc/usr_toc.txt
-index 8b8e1c97b..109397ccf 100644
---- a/runtime/doc/usr_toc.txt
-+++ b/runtime/doc/usr_toc.txt
-@@ -1,4 +1,4 @@
--*usr_toc.txt*	For Vim version 9.2.  Last change: 2026 Feb 14
-+*usr_toc.txt*	For Vim version 9.2.  Last change: 2026 Dec 16
- 
- 
- 		     VIM USER MANUAL	by Bram Moolenaar
-@@ -87,7 +87,7 @@ Read this from start to end to learn the essential commands.
- 		|03.1|	Word movement
- 		|03.2|	Moving to the start or end of a line
- 		|03.3|	Moving to a character
--		|03.4|	Matching a paren
-+		|03.4|	Matching a parenthesis
- 		|03.5|	Moving to a specific line
- 		|03.6|	Telling where you are
- 		|03.7|	Scrolling around
-@@ -144,6 +144,7 @@ Read this from start to end to learn the essential commands.
- 		|08.6|	Commands for all windows
- 		|08.7|	Viewing differences with vimdiff
- 		|08.8|	Various
-+		|08.9|	Tab pages
- 
- |usr_09.txt|  Using the GUI
- 		|09.1|	Parts of the GUI
-@@ -199,7 +200,7 @@ Subjects that can be read independently.
- 		|21.6|	Modelines
- 
- |usr_22.txt|  Finding the file to edit
--		|22.1|	The file explorer
-+		|22.1|	The file browser
- 		|22.2|	The current directory
- 		|22.3|	Finding a file
- 		|22.4|	The buffer list
-@@ -268,7 +269,7 @@ Subjects that can be read independently.
- 
- |usr_30.txt|  Editing programs
- 		|30.1|	Compiling
--		|30.2|	Indenting C files
-+		|30.2|	Indenting C style text
- 		|30.3|	Automatic indenting
- 		|30.4|	Other indenting
- 		|30.5|	Tabs and spaces
+ Note: Syncing on a C comment doesn't work properly when strings are used
+ that cross a line and contain a "*/".  Since letting strings cross a line
