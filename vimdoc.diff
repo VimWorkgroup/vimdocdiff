@@ -1,18 +1,20 @@
 diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index 1885cd48c..aac85fa4f 100644
+index aac85fa4f..d8244ae6b 100644
 --- a/runtime/doc/builtin.txt
 +++ b/runtime/doc/builtin.txt
 @@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 22
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 23
+-*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 23
++*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 24
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -14049,6 +14049,7 @@ cmdline_hist		Compiled with |cmdline-history| support.
- cmdline_info		Compiled with 'showcmd' and 'ruler' support.
- comments		Compiled with 'comments' support.
- compatible		Compiled to be very Vi compatible.
-+conceal			Compiled with |conceal| support.
- conpty			Platform where |ConPTY| can be used.
- cryptv			Compiled with encryption support |encryption|.
- cscope			Compiled with |cscope| support.
+@@ -3720,6 +3720,9 @@ flatten({list} [, {maxdepth}])				*flatten()*
+ 		{maxdepth} means how deep in nested lists changes are made.
+ 		{list} is not modified when {maxdepth} is 0.
+ 		{maxdepth} must be positive number.
++							*E1108*
++		Without {maxdepth} {list} must not contain itself, also not in
++		a nested List, the result would never be done.
+ 
+ 		If there is an error the number zero is returned.
+ 
