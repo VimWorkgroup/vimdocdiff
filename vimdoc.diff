@@ -1,16 +1,18 @@
-diff --git a/runtime/doc/eval.txt b/runtime/doc/eval.txt
-index 8b73b5c03..25bea233f 100644
---- a/runtime/doc/eval.txt
-+++ b/runtime/doc/eval.txt
-@@ -5501,8 +5501,9 @@ The |:Open| user command uses file completion for its argument.
- The |:URLOpen| user command works the same but does not perform file
- completion and therefore does not expand special characters |cmdline-special|.
+diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
+index 1885cd48c..aac85fa4f 100644
+--- a/runtime/doc/builtin.txt
++++ b/runtime/doc/builtin.txt
+@@ -1,4 +1,4 @@
+-*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 22
++*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 23
  
--This function is by default called using the gx mapping.  In visual mode
--tries to open the visually selected text.
-+This function is called by the default |gx| mapping.  In Normal mode, `gx`
-+recognizes URLs in HTML attributes, including in Markdown files.  In Visual
-+mode, it tries to open the selected text.
  
- Associated setting variables:
- `g:gx_word`: control how gx picks up the text under the cursor.  Uses
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -14049,6 +14049,7 @@ cmdline_hist		Compiled with |cmdline-history| support.
+ cmdline_info		Compiled with 'showcmd' and 'ruler' support.
+ comments		Compiled with 'comments' support.
+ compatible		Compiled to be very Vi compatible.
++conceal			Compiled with |conceal| support.
+ conpty			Platform where |ConPTY| can be used.
+ cryptv			Compiled with encryption support |encryption|.
+ cscope			Compiled with |cscope| support.
