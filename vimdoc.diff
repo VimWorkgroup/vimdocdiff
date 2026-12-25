@@ -1,20 +1,21 @@
-diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index aac85fa4f..d8244ae6b 100644
---- a/runtime/doc/builtin.txt
-+++ b/runtime/doc/builtin.txt
+diff --git a/runtime/doc/options.txt b/runtime/doc/options.txt
+index f66374a2e..32e38fcc9 100644
+--- a/runtime/doc/options.txt
++++ b/runtime/doc/options.txt
 @@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 23
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 24
+-*options.txt*	For Vim version 9.2.  Last change: 2026 Dec 15
++*options.txt*	For Vim version 9.2.  Last change: 2026 Dec 25
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -3720,6 +3720,9 @@ flatten({list} [, {maxdepth}])				*flatten()*
- 		{maxdepth} means how deep in nested lists changes are made.
- 		{list} is not modified when {maxdepth} is 0.
- 		{maxdepth} must be positive number.
-+							*E1108*
-+		Without {maxdepth} {list} must not contain itself, also not in
-+		a nested List, the result would never be done.
+@@ -1795,7 +1795,9 @@ A jump table for the options with a short description can be found at |Q_op|.
+ 	that is lower than the amount of entries in the quickfix list stack,
+ 	entries will be removed starting from the oldest one.  If the current
+ 	quickfix list was removed, then the quickfix list at top of the stack
+-	(the most recently created) will be used in its place.  For additional
++	(the most recently created) will be used in its place.  The option
++	cannot be changed while a quickfix command is busy, e.g. from an
++	autocommand triggered by it, this gives error E1544.  For additional
+ 	info, see |quickfix-stack|.
  
- 		If there is an error the number zero is returned.
- 
+ 				   *'cindent'* *'cin'* *'nocindent'* *'nocin'*
