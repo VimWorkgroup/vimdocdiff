@@ -1,21 +1,20 @@
-diff --git a/runtime/doc/options.txt b/runtime/doc/options.txt
-index f66374a2e..32e38fcc9 100644
---- a/runtime/doc/options.txt
-+++ b/runtime/doc/options.txt
+diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
+index d8244ae6b..e3872dfb5 100644
+--- a/runtime/doc/builtin.txt
++++ b/runtime/doc/builtin.txt
 @@ -1,4 +1,4 @@
--*options.txt*	For Vim version 9.2.  Last change: 2026 Dec 15
-+*options.txt*	For Vim version 9.2.  Last change: 2026 Dec 25
+-*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 24
++*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 25
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -1795,7 +1795,9 @@ A jump table for the options with a short description can be found at |Q_op|.
- 	that is lower than the amount of entries in the quickfix list stack,
- 	entries will be removed starting from the oldest one.  If the current
- 	quickfix list was removed, then the quickfix list at top of the stack
--	(the most recently created) will be used in its place.  For additional
-+	(the most recently created) will be used in its place.  The option
-+	cannot be changed while a quickfix command is busy, e.g. from an
-+	autocommand triggered by it, this gives error E1544.  For additional
- 	info, see |quickfix-stack|.
+@@ -5201,7 +5201,8 @@ getinfo({kind}, {name} [, {opts}])			*getinfo()*
+ 			scope	"global", "window", "buffer", "global-window"
+ 				or "global-buffer", see |global-local|
+ 			default	the Vim default value as a Boolean, Number
+-				or String to match "type"
++				or String to match "type".  It may depend
++				on the environment, e.g. for 'background'.
  
- 				   *'cindent'* *'cin'* *'nocindent'* *'nocin'*
+ 			Example: >
+ 				echo getinfo('option', 'tw')
