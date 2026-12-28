@@ -1,20 +1,45 @@
-diff --git a/runtime/doc/builtin.txt b/runtime/doc/builtin.txt
-index d8244ae6b..e3872dfb5 100644
---- a/runtime/doc/builtin.txt
-+++ b/runtime/doc/builtin.txt
+diff --git a/runtime/doc/indent.txt b/runtime/doc/indent.txt
+index 6059e3f5f..a710b07c7 100644
+--- a/runtime/doc/indent.txt
++++ b/runtime/doc/indent.txt
 @@ -1,4 +1,4 @@
--*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 24
-+*builtin.txt*	For Vim version 9.2.  Last change: 2026 Dec 25
+-*indent.txt*	For Vim version 9.2.  Last change: 2026 Feb 14
++*indent.txt*	For Vim version 9.2.  Last change: 2026 Dec 28
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -5201,7 +5201,8 @@ getinfo({kind}, {name} [, {opts}])			*getinfo()*
- 			scope	"global", "window", "buffer", "global-window"
- 				or "global-buffer", see |global-local|
- 			default	the Vim default value as a Boolean, Number
--				or String to match "type"
-+				or String to match "type".  It may depend
-+				on the environment, e.g. for 'background'.
+@@ -715,13 +715,13 @@ FORTRAN							*ft-fortran-indent*
  
- 			Example: >
- 				echo getinfo('option', 'tw')
+ Block if, select case, select type, select rank,  where, forall, type,
+ interface, associate, block, enum, critical, and change team constructs are
+-indented.  The indenting of subroutines, functions, modules, and program
+-blocks is optional.  Comments, labeled statements, and continuation lines are
+-indented in free source form, whereas they are not indented in fixed source
+-form because of the left margin requirements.  Hence manual indent corrections
+-will be necessary for labeled statements and continuation lines when fixed
+-source form is being used.  For further discussion of the method used for the
+-detection of source format see |ft-fortran-syntax|.
++indented.  The indenting of do loops, subroutines, functions, modules, and
++program blocks is optional as discussed below.  Comments, labeled statements,
++and continuation lines are indented in free source form, whereas they are not
++indented in fixed source form because of the left margin requirements.
++Hence, manual indent corrections will be necessary for labeled statements and
++continuation lines when fixed source form is being used.  For further discussion
++of the method used for the detection of source format, see |ft-fortran-syntax|.
+ 
+ Do loops ~
+ All do loops are left unindented by default.  Do loops can be unstructured in
+@@ -748,10 +748,9 @@ to get do loops indented in .f90 files and left alone in Fortran files with
+ other extensions such as .for.
+ 
+ Program units ~
+-Indenting of program units (subroutines, functions, modules, and program
+-blocks) can be increased by setting the variable fortran_indent_more and can
+-be decreased by setting the variable fortran_indent_less.  These variables
+-can be set for all fortran files in your .vimrc as follows >
++Program units (subroutines, functions, modules, and program blocks) are
++indented by default.  To disable this, set the variable fortran_indent_less.
++This variable can be set for all fortran files in your .vimrc as follows >
+ 
+   let fortran_indent_less=1
+ 
