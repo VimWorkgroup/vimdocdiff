@@ -1,39 +1,112 @@
-diff --git a/runtime/doc/cmdline.txt b/runtime/doc/cmdline.txt
-index 6b4471eac..bf4232907 100644
---- a/runtime/doc/cmdline.txt
-+++ b/runtime/doc/cmdline.txt
+diff --git a/runtime/doc/options.txt b/runtime/doc/options.txt
+index 32e38fcc9..233309cbf 100644
+--- a/runtime/doc/options.txt
++++ b/runtime/doc/options.txt
 @@ -1,4 +1,4 @@
--*cmdline.txt*	For Vim version 9.2.  Last change: 2026 Nov 15
-+*cmdline.txt*	For Vim version 9.2.  Last change: 2026 Dec 15
+-*options.txt*	For Vim version 9.2.  Last change: 2026 Dec 25
++*options.txt*	For Vim version 9.2.  Last change: 2026 Dec 30
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -634,7 +634,6 @@ followed by another Vim command:
-     :command
-     :cscope
-     :debug
--    :eval
-     :folddoopen
-     :folddoclosed
-     :function
-diff --git a/runtime/doc/eval.txt b/runtime/doc/eval.txt
-index 25bea233f..47e3f5300 100644
---- a/runtime/doc/eval.txt
-+++ b/runtime/doc/eval.txt
+@@ -8496,6 +8496,8 @@ A jump table for the options with a short description can be found at |Q_op|.
+ 	(_xx is an underscore, two letters and followed by a non-letter).
+ 	This is mainly for testing purposes.  You must make sure the correct
+ 	encoding is used, Vim doesn't check it.
++	This only works when 'spellsecure' is off, otherwise error |E1590|
++	is given and the file is not loaded.
+ 	When 'encoding' is set the word lists are reloaded.  Thus it's a good
+ 	idea to set 'spelllang' after setting 'encoding' to avoid loading the
+ 	files twice.
+@@ -8521,6 +8523,28 @@ A jump table for the options with a short description can be found at |Q_op|.
+ 			that comes after a lower case character indicates the
+ 			start of a new word.
+ 
++			*'spellsecure'* *'spsc'* *'nospellsecure'* *'nospsc'*
++'spellsecure' 'spsc'	boolean	(default on)
++			global
++			{not available when compiled without the |+spell|
++			feature}
++	When on, Vim refuses to load a spell file given by name in
++	'spelllang' (an entry ending in ".spl"), and gives error |E1590|.
++							*E1590*
++	Such a file is read relative to the current directory.  When working
++	in a directory you do not fully trust (e.g. a cloned Git repository),
++	a |modeline| could otherwise make Vim parse a spell file that came
++	with that directory.
++
++	Spell files found through 'runtimepath' for a language name, and the
++	files in 'spellfile', are not affected.
++
++	Only switch this option off if you trust the spell files in every
++	directory you edit files in.
++
++	This option cannot be set from a |modeline| or in the |sandbox|, for
++	security reasons.
++
+ 						*'spellsuggest'* *'sps'*
+ 'spellsuggest' 'sps'	string	(default "best")
+ 			global
+diff --git a/runtime/doc/quickref.txt b/runtime/doc/quickref.txt
+index b090970a7..c659d7b94 100644
+--- a/runtime/doc/quickref.txt
++++ b/runtime/doc/quickref.txt
 @@ -1,4 +1,4 @@
--*eval.txt*	For Vim version 9.2.  Last change: 2026 Dec 22
-+*eval.txt*	For Vim version 9.2.  Last change: 2026 Dec 29
+-*quickref.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
++*quickref.txt*	For Vim version 9.2.  Last change: 2026 Dec 17
  
  
  		  VIM REFERENCE MANUAL	  by Bram Moolenaar
-@@ -4125,10 +4125,6 @@ text...
- 			these are hard to recognize and therefore not to be
- 			used.
+@@ -937,6 +937,7 @@ Short explanation of each option:		*option-list*
+ 'spellfile'	  'spf'     files where |zg| and |zw| store words
+ 'spelllang'	  'spl'     language(s) to do spell checking for
+ 'spelloptions'	  'spo'     options for spell checking
++'spellsecure'	  'spsc'    do not load spell files by name from 'spelllang'
+ 'spellsuggest'	  'sps'     method(s) used to suggest spelling corrections
+ 'splitbelow'	  'sb'	    new window from split is below the current one
+ 'splitkeep'	  'spk'     determines scroll behavior for split windows
+diff --git a/runtime/doc/spell.txt b/runtime/doc/spell.txt
+index f991525e9..12cb15765 100644
+--- a/runtime/doc/spell.txt
++++ b/runtime/doc/spell.txt
+@@ -1,4 +1,4 @@
+-*spell.txt*	For Vim version 9.2.  Last change: 2026 Dec 08
++*spell.txt*	For Vim version 9.2.  Last change: 2026 Dec 17
  
--			The command cannot be followed by "|" and another
--			command, since "|" is seen as part of the expression.
--
--
- 							*:exe* *:execute*
- :exe[cute] {expr1} ...	Executes the string that results from the evaluation
- 			of {expr1} as an Ex command.
+ 
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -599,7 +599,7 @@ following procedure is recommended:
+    spell file.
+ 5. Try out the spell file with ":set spell spelllang=xx" if you wrote it in
+    a spell directory in 'runtimepath', or ":set spelllang=xx.enc.spl" if you
+-   wrote it somewhere else.
++   wrote it somewhere else (this requires 'spellsecure' to be off).
+ 
+ When the Myspell files are updated you can merge the differences:
+ 1. Obtain the new Myspell files as xx_YY.new.aff and xx_UU.new.dic.
+diff --git a/runtime/doc/version9.txt b/runtime/doc/version9.txt
+index 06f186d67..4f642840e 100644
+--- a/runtime/doc/version9.txt
++++ b/runtime/doc/version9.txt
+@@ -1,4 +1,4 @@
+-*version9.txt*	For Vim version 9.2.  Last change: 2026 Dec 09
++*version9.txt*	For Vim version 9.2.  Last change: 2026 Dec 30
+ 
+ 
+ 		  VIM REFERENCE MANUAL	  by Bram Moolenaar
+@@ -52700,6 +52700,8 @@ Changed ~
+ - On Unix, filename completion for single-file Ex commands now treats embedded
+   whitespace as part of the filename, like on other platforms.
+ - Rewrite the clientserver socketserver backend to use channels and JSON.
++- A spell file name in 'spelllang' (e.g. "xx.utf-8.spl") is only loaded when
++  'spellsecure' is off.
+ - During |complete()|-triggered completion, CTRL-N and CTRL-P are now subject
+   to insert-mode mappings.
+ - It is possible to clear the alternate file register |quote#|.
+@@ -52757,6 +52759,7 @@ Options: ~
+ 'modelinestrict'	Only allow safe options to be set from a modeline.
+ 'pumopt'		Additional options for the popup menu.
+ 'scrolloffpad'		Vertically center cursor at end of file.
++'spellsecure'		Do not load spell files named in 'spelllang'.
+ 'statuslineopt'		Extra window-local options for the 'statusline', to
+ 			configure the height.
+ 't_BS'			Begin synchronized update.
